@@ -1,0 +1,716 @@
+/* =========================================================
+   1. GNOME TERMINAL
+========================================================= */
+.terminal-app {
+  flex: 1;
+  background: #300A24;
+  color: #F4F4F5;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  overflow-y: auto;
+  cursor: text;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-line.err { color: #FCA5A5; }
+.term-line.ok { color: #86EFAC; }
+.term-line.info { color: #93C5FD; }
+.term-line.warn { color: #FDE047; }
+
+.term-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.term-prompt {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.term-prompt .p-user { color: #8AE234; font-weight: 700; }
+.term-prompt .p-sep { color: #F4F4F5; }
+.term-prompt .p-cwd { color: #729FCF; font-weight: 700; }
+
+.term-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #F4F4F5;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  caret-color: #F4F4F5;
+}
+
+/* =========================================================
+   2. VS CODE REPLICA
+========================================================= */
+.vscode-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1E1E1E;
+  color: #CCCCCC;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.vscode-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.vscode-activity-bar {
+  width: 44px;
+  background: #333333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vscode-act-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  color: #858585;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid transparent;
+}
+
+.vscode-act-btn.active {
+  color: #FFFFFF;
+  border-left-color: #FFFFFF;
+}
+
+.vscode-sidebar {
+  width: 220px;
+  background: #252526;
+  border-right: 1px solid #1E1E1E;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.vscode-sidebar.collapsed {
+  display: none;
+}
+
+.vscode-sidebar-header {
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #BBBBBB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2D2D30;
+}
+
+.vscode-sidebar-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.vscode-icon-btn {
+  background: transparent;
+  border: none;
+  color: #CCCCCC;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.vscode-icon-btn:hover {
+  background: #37373D;
+}
+
+.vscode-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.vscode-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vscode-tree-item:hover {
+  background: #2A2D2E;
+}
+
+.vscode-tree-item.selected {
+  background: #37373D;
+  color: #FFFFFF;
+}
+
+.vscode-inline-input {
+  width: calc(100% - 16px);
+  background: #3C3C3C;
+  color: #FFFFFF;
+  border: 1px solid #007ACC;
+  outline: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 2px 6px;
+  margin: 2px 8px;
+}
+
+.file-tile-input {
+  width: 96px;
+  background: #18181B;
+  color: #FFFFFF;
+  border: 1px solid var(--ubuntu-orange);
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.vscode-editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1E1E1E;
+}
+
+.vscode-tabs {
+  height: 34px;
+  background: #252526;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.vscode-tab {
+  height: 34px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2D2D2D;
+  color: #969696;
+  border-right: 1px solid #1E1E1E;
+  cursor: pointer;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.vscode-tab.active {
+  background: #1E1E1E;
+  color: #FFFFFF;
+  border-top: 1px solid #007ACC;
+}
+
+.vscode-tab-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.vscode-editor-wrap {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.vscode-gutter {
+  width: 46px;
+  background: #1E1E1E;
+  color: #858585;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 10px 8px 10px 0;
+  text-align: right;
+  overflow: hidden;
+  user-select: none;
+  border-right: 1px solid #2A2A2A;
+}
+
+.vscode-textarea {
+  flex: 1;
+  background: #1E1E1E;
+  color: #D4D4D4;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  tab-size: 2;
+  overflow: auto;
+  white-space: pre;
+}
+
+.vscode-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6E6E6E;
+  gap: 8px;
+}
+
+.vscode-statusbar {
+  height: 22px;
+  background: #007ACC;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   3. FILE MANAGER (NAUTILUS)
+========================================================= */
+.files-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1E1E22;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.files-toolbar {
+  height: 40px;
+  background: #28282D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.files-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.files-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.files-pathbar {
+  flex: 1;
+  background: #18181B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.files-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.files-sidebar {
+  width: 170px;
+  background: #232328;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.files-place {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.files-place:hover, .files-place.active {
+  background: rgba(233, 84, 32, 0.2);
+  color: #FFFFFF;
+}
+
+.files-grid {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 10px;
+}
+
+.file-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.file-tile:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.file-tile.selected {
+  background: rgba(233, 84, 32, 0.22);
+}
+
+.file-tile-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.file-tile-name {
+  font-size: 12px;
+  word-break: break-word;
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   4. WEB BROWSER
+========================================================= */
+.browser-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1C1C20;
+  color: #E4E4E7;
+  overflow: hidden;
+}
+
+.browser-nav {
+  height: 40px;
+  background: #2A2A30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.browser-nav-btn {
+  background: transparent;
+  border: none;
+  color: #D4D4D8;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.browser-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.browser-url-input {
+  flex: 1;
+  height: 28px;
+  background: #18181B;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0 12px;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.browser-url-input:focus {
+  border-color: var(--ubuntu-orange);
+}
+
+.browser-bookmarks {
+  height: 28px;
+  background: #232328;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.bookmark-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: #D4D4D8;
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.bookmark-pill:hover {
+  background: rgba(233, 84, 32, 0.25);
+  color: #FFFFFF;
+}
+
+.browser-viewport {
+  flex: 1;
+  background: #FFFFFF;
+  color: #18181B;
+  overflow-y: auto;
+  position: relative;
+}
+
+.browser-error-page {
+  padding: 48px 36px;
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  color: #27272A;
+}
+
+.browser-error-page h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #18181B;
+}
+
+.browser-error-code {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #71717A;
+}
+
+/* Built-in Router & DDNS Portals */
+.portal-page {
+  min-height: 100%;
+  background: #F4F5F7;
+  color: #1F2937;
+  padding: 20px 24px;
+  font-family: var(--font-sans);
+}
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #E5E7EB;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.portal-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.portal-card h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.portal-table th, .portal-table td {
+  border-bottom: 1px solid #E5E7EB;
+  padding: 7px 8px;
+  text-align: left;
+}
+
+.portal-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.portal-input, .portal-select {
+  padding: 5px 8px;
+  border: 1px solid #D1D5DB;
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+
+.portal-btn {
+  background: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.portal-btn:hover {
+  background: #1D4ED8;
+}
+
+.portal-btn.danger {
+  background: #DC2626;
+}
+
+/* =========================================================
+   5. SERVER & NETWORK HARDWARE MONITOR
+========================================================= */
+.monitor-app {
+  flex: 1;
+  background: #141418;
+  color: var(--text-primary);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topology-card {
+  background: #1C1C22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.topology-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.topo-node {
+  background: #25252D;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 130px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.topo-node-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.topo-node-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.topo-link {
+  flex: 1;
+  min-width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.cable-btn {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: #22C55E;
+  transition: background 0.15s ease;
+}
+
+.cable-btn.unplugged {
+  background: #EF4444;
+}
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.monitor-panel {
+  background: #1C1C22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.monitor-panel h4 {
+  font-size: 12.5px;
+  margin-bottom: 8px;
+  color: #E4E4E7;
+}
+
+.monitor-pre {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #A1A1AA;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+}
